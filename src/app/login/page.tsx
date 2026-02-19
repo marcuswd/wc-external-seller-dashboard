@@ -22,7 +22,14 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  interface SignInResponse {
+    error?: string;
+    status?: number;
+    ok?: boolean;
+    url?: string | null;
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -32,16 +39,16 @@ export default function LoginPage() {
         email,
         password,
         redirect: false,
-      });
+      }) as SignInResponse | undefined;
 
       if (result?.error) {
-        setError("Invalid credentials");
+        setError("Credenciais inválidas");
       } else {
         router.push("/dashboard");
         router.refresh();
       }
     } catch (error) {
-      setError("An error occurred. Please try again.");
+      setError("Ocorreu um erro. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -53,7 +60,7 @@ export default function LoginPage() {
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold">Mais Sabor Seller</CardTitle>
           <CardDescription>
-            Enter your credentials to access the dashboard
+            Digite suas credenciais para acessar o painel
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -63,7 +70,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="seller@example.com"
+                placeholder="seu@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -71,7 +78,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Senha</Label>
               <Input
                 id="password"
                 type="password"
@@ -87,15 +94,10 @@ export default function LoginPage() {
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
+              {loading ? "Entrando..." : "Entrar"}
             </Button>
           </CardFooter>
         </form>
-        <CardFooter className="flex flex-col space-y-2 text-sm text-muted-foreground">
-          <div>Demo credentials:</div>
-          <div>Email: seller@example.com</div>
-          <div>Password: password</div>
-        </CardFooter>
       </Card>
     </div>
   );

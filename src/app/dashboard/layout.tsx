@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { signOut } from "next-auth/react";
+import { SessionProvider, signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { 
   LayoutDashboard, 
@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Create Order", href: "/dashboard/orders/new", icon: ShoppingCart },
-  { name: "Orders", href: "/dashboard/orders", icon: Package },
-  { name: "Clients", href: "/dashboard/clients", icon: Users },
+  { name: "Novo Pedido", href: "/dashboard/pedidos/novo", icon: ShoppingCart },
+  { name: "Pedidos", href: "/dashboard/pedidos", icon: Package },
+  { name: "Clientes", href: "/dashboard/clientes", icon: Users },
 ];
 
 export default function DashboardLayout({
@@ -28,6 +28,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   return (
+    <SessionProvider>
     <div className="min-h-screen bg-gray-50">
       {/* Sidebar */}
       <div className="fixed inset-y-0 left-0 w-64 bg-white border-r">
@@ -81,5 +82,6 @@ export default function DashboardLayout({
         <main className="p-8">{children}</main>
       </div>
     </div>
+    </SessionProvider>
   );
 }
